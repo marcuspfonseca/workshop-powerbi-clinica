@@ -1,0 +1,115 @@
+table d_procedimento
+	lineageTag: 9a7a587d-d47f-4944-933a-bc5593e96ef0
+
+	column 'ID Procedimento'
+		dataType: int64
+		formatString: 0
+		lineageTag: eb507bb7-4449-4bb0-82dc-dc9b5b3a6f6e
+		summarizeBy: sum
+		sourceColumn: ID Procedimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Procedimento
+		dataType: string
+		lineageTag: eccbf12d-ea44-41b5-8721-6b99da1291de
+		summarizeBy: none
+		sourceColumn: Procedimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Interno'
+		dataType: string
+		lineageTag: 820485f8-5f65-4751-9318-1b64e39dec1a
+		summarizeBy: none
+		sourceColumn: Código Interno
+
+		annotation SummarizationSetBy = Automatic
+
+	column Setor
+		dataType: string
+		lineageTag: d3ad78e3-b78f-4fda-8a08-6d225b57388e
+		summarizeBy: none
+		sourceColumn: Setor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Material Biológico'
+		dataType: string
+		lineageTag: 3fab69e9-bed9-4d2f-ac4b-2f01e523614c
+		summarizeBy: none
+		sourceColumn: Material Biológico
+
+		annotation SummarizationSetBy = Automatic
+
+	column Jejum
+		dataType: string
+		lineageTag: 6d43c246-7fa0-40f1-a9a9-9b58c4fb77b4
+		summarizeBy: none
+		sourceColumn: Jejum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prazo (dias úteis)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 299aa500-ab4f-43cd-8b46-724342125928
+		summarizeBy: sum
+		sourceColumn: Prazo (dias úteis)
+
+		annotation SummarizationSetBy = Automatic
+
+	column Realização
+		dataType: string
+		lineageTag: cf1f18a6-f325-439e-9685-2e0d46d8d1ec
+		summarizeBy: none
+		sourceColumn: Realização
+
+		annotation SummarizationSetBy = Automatic
+
+	column Complexidade
+		dataType: string
+		lineageTag: 7e01bbc8-2b94-4795-bb3a-fe34a784aa41
+		summarizeBy: none
+		sourceColumn: Complexidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Preço Particular (R$)'
+		dataType: double
+		lineageTag: 3bc713d1-0756-4a46-b9e0-1e7fa3c5cf28
+		summarizeBy: sum
+		sourceColumn: Preço Particular (R$)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Status
+		dataType: string
+		lineageTag: f199f25b-e288-4c7d-adbe-49fb2acdbd43
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_procedimento = m
+		mode: import
+		source =
+				let
+				    Fonte = #"Workshop pbi",
+				    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([Name] = "d_procedimento.csv")),
+				    #"Arquivos Ocultos Filtrados1" = Table.SelectRows(#"Linhas Filtradas", each [Attributes]?[Hidden]? <> true),
+				    #"Invocar Função Personalizada1" = Table.AddColumn(#"Arquivos Ocultos Filtrados1", "Transformar Arquivo (3)", each #"Transformar Arquivo (3)"([Content])),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Invocar Função Personalizada1", {"Name", "Nome da Origem"}),
+				    #"Outras Colunas Removidas1" = Table.SelectColumns(#"Colunas Renomeadas1", {"Nome da Origem", "Transformar Arquivo (3)"}),
+				    #"Coluna de Tabela Expandida1" = Table.ExpandTableColumn(#"Outras Colunas Removidas1", "Transformar Arquivo (3)", Table.ColumnNames(#"Transformar Arquivo (3)"(#"Arquivo de Amostra (3)"))),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Coluna de Tabela Expandida1",{{"Nome da Origem", type text}, {"ID Procedimento", Int64.Type}, {"Procedimento", type text}, {"Código Interno", type text}, {"Setor", type text}, {"Material Biológico", type text}, {"Jejum", type text}, {"Prazo (dias úteis)", Int64.Type}, {"Realização", type text}, {"Complexidade", type text}, {"Preço Particular (R$)", type number}, {"Status", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Nome da Origem"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,91 @@
+table d_unidade
+	lineageTag: ac7dbd7e-bcc1-4294-b70e-9b363994e574
+
+	column 'ID Unidade'
+		dataType: int64
+		formatString: 0
+		lineageTag: 90836b13-c7db-45d2-a79d-35605e1d50a3
+		summarizeBy: sum
+		sourceColumn: ID Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unidade
+		dataType: string
+		lineageTag: 653cd1bd-e9b1-46e8-8b50-dc174ae030f7
+		summarizeBy: none
+		sourceColumn: Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: a25d0b8a-e983-4313-9baa-f9be97ef585f
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bairro
+		dataType: string
+		lineageTag: 37c577df-5b2e-4aa6-8286-ccc38dd422fe
+		summarizeBy: none
+		sourceColumn: Bairro
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cidade
+		dataType: string
+		lineageTag: 8d896336-56da-4a70-a342-9bfbda065bdd
+		summarizeBy: none
+		sourceColumn: Cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Zona
+		dataType: string
+		lineageTag: 57d4a874-a4ce-423c-a4b0-c3eee6790b8d
+		summarizeBy: none
+		sourceColumn: Zona
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de Inauguração'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a1898c45-f7ce-4cbd-9842-8fe9c0eede83
+		summarizeBy: none
+		sourceColumn: Data de Inauguração
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Status
+		dataType: string
+		lineageTag: e01dcb19-d365-4cf4-a508-16b1935f4ca3
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_unidade = m
+		mode: import
+		source =
+				let
+				    Fonte = #"Workshop pbi",
+				    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([Name] = "d_unidade.csv")),
+				    #"Arquivos Ocultos Filtrados1" = Table.SelectRows(#"Linhas Filtradas", each [Attributes]?[Hidden]? <> true),
+				    #"Invocar Função Personalizada1" = Table.AddColumn(#"Arquivos Ocultos Filtrados1", "Transformar Arquivo (5)", each #"Transformar Arquivo (5)"([Content])),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Invocar Função Personalizada1", {"Name", "Nome da Origem"}),
+				    #"Outras Colunas Removidas1" = Table.SelectColumns(#"Colunas Renomeadas1", {"Nome da Origem", "Transformar Arquivo (5)"}),
+				    #"Coluna de Tabela Expandida1" = Table.ExpandTableColumn(#"Outras Colunas Removidas1", "Transformar Arquivo (5)", Table.ColumnNames(#"Transformar Arquivo (5)"(#"Arquivo de Amostra (5)"))),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Coluna de Tabela Expandida1",{{"Nome da Origem", type text}, {"ID Unidade", Int64.Type}, {"Unidade", type text}, {"Tipo", type text}, {"Bairro", type text}, {"Cidade", type text}, {"Zona", type text}, {"Data de Inauguração", type date}, {"Status", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Nome da Origem"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,83 @@
+table d_paciente
+	lineageTag: 98879813-712a-431c-acb6-54ece71ab52e
+
+	column 'ID Paciente'
+		dataType: string
+		lineageTag: 4e4392db-dd31-43c6-8a9e-8554437b7371
+		summarizeBy: none
+		sourceColumn: ID Paciente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de Nascimento'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 80579dfe-cff3-4ddc-bd7a-5a3777ef9420
+		summarizeBy: none
+		sourceColumn: Data de Nascimento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Sexo
+		dataType: string
+		lineageTag: 91753f29-377b-4ec1-b709-3ea8c75b93f3
+		summarizeBy: none
+		sourceColumn: Sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bairro
+		dataType: string
+		lineageTag: 273b151b-36ec-4894-94d5-5415378c582e
+		summarizeBy: none
+		sourceColumn: Bairro
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cidade
+		dataType: string
+		lineageTag: 0331a98d-5fdd-4057-ba0f-5cba4d246d2c
+		summarizeBy: none
+		sourceColumn: Cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column UF
+		dataType: string
+		lineageTag: e2471902-4c10-4ceb-8f58-7ca35b6ca344
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de Cadastro'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f63e270-8486-41be-8e14-1425b2288e78
+		summarizeBy: sum
+		sourceColumn: Data de Cadastro
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_paciente = m
+		mode: import
+		source =
+				let
+				    Fonte = #"Workshop pbi",
+				    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([Name] = "d_paciente.csv")),
+				    #"Arquivos Ocultos Filtrados1" = Table.SelectRows(#"Linhas Filtradas", each [Attributes]?[Hidden]? <> true),
+				    #"Invocar Função Personalizada1" = Table.AddColumn(#"Arquivos Ocultos Filtrados1", "Transformar Arquivo (2)", each #"Transformar Arquivo (2)"([Content])),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Invocar Função Personalizada1", {"Name", "Nome da Origem"}),
+				    #"Outras Colunas Removidas1" = Table.SelectColumns(#"Colunas Renomeadas1", {"Nome da Origem", "Transformar Arquivo (2)"}),
+				    #"Coluna de Tabela Expandida1" = Table.ExpandTableColumn(#"Outras Colunas Removidas1", "Transformar Arquivo (2)", Table.ColumnNames(#"Transformar Arquivo (2)"(#"Arquivo de Amostra (2)"))),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Coluna de Tabela Expandida1",{{"Nome da Origem", type text}, {"ID Paciente", type text}, {"Data de Nascimento", type date}, {"Sexo", type text}, {"Bairro", type text}, {"Cidade", type text}, {"UF", type text}, {"Data de Cadastro", Int64.Type}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Nome da Origem"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

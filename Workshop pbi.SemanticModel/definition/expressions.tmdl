@@ -1,0 +1,363 @@
+expression Parâmetro1 = #"Arquivo de Amostra" meta [IsParameterQuery=true, BinaryIdentifier=#"Arquivo de Amostra", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 19f1bbb9-e674-4b0b-98cd-ef5fc790a6ec
+	queryGroup: 'Transformar Arquivo de Workshop pbi (2)\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Binary
+
+expression Parâmetro2 = #"Arquivo de Amostra (2)" meta [IsParameterQuery=true, BinaryIdentifier=#"Arquivo de Amostra (2)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 4cc12d5b-e2e2-4937-8145-254a0fa8a50c
+	queryGroup: 'Transformar Arquivo de Workshop pbi (3)\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Binary
+
+expression Parâmetro3 = #"Arquivo de Amostra (3)" meta [IsParameterQuery=true, BinaryIdentifier=#"Arquivo de Amostra (3)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: ab17b53e-7930-41e8-817d-fd5316b6d418
+	queryGroup: 'Transformar Arquivo de d_procedimento\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Binary
+
+expression Parâmetro4 = #"Arquivo de Amostra (4)" meta [IsParameterQuery=true, BinaryIdentifier=#"Arquivo de Amostra (4)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 81563dbc-bed0-4040-a820-3df6028c7e29
+	queryGroup: 'Transformar Arquivo de Workshop pbi (4)\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Binary
+
+expression Parâmetro5 = #"Arquivo de Amostra (5)" meta [IsParameterQuery=true, BinaryIdentifier=#"Arquivo de Amostra (5)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 4501a42e-3246-4fd9-8225-5c8804106d3b
+	queryGroup: 'Transformar Arquivo de Workshop pbi (5)\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Binary
+
+expression Parâmetro6 = #"Arquivo de Amostra (6)" meta [IsParameterQuery=true, BinaryIdentifier=#"Arquivo de Amostra (6)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 38b50e79-a415-4b6e-9296-47a275157a96
+	queryGroup: 'Transformar Arquivo de Workshop pbi (6)\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Binary
+
+expression Parâmetro7 = #"Arquivo de Amostra (7)" meta [IsParameterQuery=true, BinaryIdentifier=#"Arquivo de Amostra (7)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 6199a373-da01-4497-b7fe-a4c1a77ce6a1
+	queryGroup: 'Transformar Arquivo de Workshop pbi (7)\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Binary
+
+expression Parâmetro8 = #"Arquivo de Amostra (8)" meta [IsParameterQuery=true, BinaryIdentifier=#"Arquivo de Amostra (8)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 25a97627-d106-41c0-b336-7481a238eb7c
+	queryGroup: 'Transformar Arquivo de f_meta\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Arquivo de Amostra' =
+		let
+		    Fonte = #"Workshop pbi",
+		    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([Name] = "d_convenio.csv")),
+		    Navegação1 = #"Linhas Filtradas"{0}[Content]
+		in
+		    Navegação1
+	lineageTag: 50c32b84-9037-432c-85ae-98f0129ad5d0
+	queryGroup: 'Transformar Arquivo de Workshop pbi (2)\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transformar o Arquivo de Exemplo' =
+		let
+		    Fonte = Csv.Document(Parâmetro1,[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
+		in
+		    #"Cabeçalhos Promovidos"
+	lineageTag: 4276a845-85fe-4cf9-a23d-9d576263b59f
+	queryGroup: 'Transformar Arquivo de Workshop pbi (2)'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transformar Arquivo' =
+		let
+		    Fonte = (Parâmetro1 as binary) => let
+		        Fonte = Csv.Document(Parâmetro1,[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		        #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
+		    in
+		        #"Cabeçalhos Promovidos"
+		in
+		    Fonte
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transformar o Arquivo de Exemplo""}" ]
+	lineageTag: e75eb5cd-6ed2-459a-9059-ffa6f6227258
+	queryGroup: 'Transformar Arquivo de Workshop pbi (2)\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Function
+
+expression 'Arquivo de Amostra (2)' =
+		let
+		    Fonte = #"Workshop pbi",
+		    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([Name] = "d_paciente.csv")),
+		    Navegação1 = #"Linhas Filtradas"{0}[Content]
+		in
+		    Navegação1
+	lineageTag: 667167ed-4940-4b5e-8f94-6eb43fa3a063
+	queryGroup: 'Transformar Arquivo de Workshop pbi (3)\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transformar o Arquivo de Exemplo (2)' =
+		let
+		    Fonte = Csv.Document(Parâmetro2,[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
+		in
+		    #"Cabeçalhos Promovidos"
+	lineageTag: d5e013d7-ee4b-485a-9685-4933748f1953
+	queryGroup: 'Transformar Arquivo de Workshop pbi (3)'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transformar Arquivo (2)' =
+		let
+		    Fonte = (Parâmetro2 as binary) => let
+		        Fonte = Csv.Document(Parâmetro2,[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		        #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
+		    in
+		        #"Cabeçalhos Promovidos"
+		in
+		    Fonte
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transformar o Arquivo de Exemplo (2)""}" ]
+	lineageTag: 295e1d66-c04d-4995-95ed-1e48d64394ec
+	queryGroup: 'Transformar Arquivo de Workshop pbi (3)\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Function
+
+expression 'Arquivo de Amostra (3)' =
+		let
+		    Fonte = #"Workshop pbi",
+		    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([Name] = "d_procedimento.csv")),
+		    Navegação1 = #"Linhas Filtradas"{0}[Content]
+		in
+		    Navegação1
+	lineageTag: dc5cecc8-b8f9-4ead-b72d-e1b61dcce3f8
+	queryGroup: 'Transformar Arquivo de d_procedimento\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transformar o Arquivo de Exemplo (3)' =
+		let
+		    Fonte = Csv.Document(Parâmetro3,[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
+		in
+		    #"Cabeçalhos Promovidos"
+	lineageTag: 4bc9a555-32ec-4a95-83c3-27b389531efd
+	queryGroup: 'Transformar Arquivo de d_procedimento'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transformar Arquivo (3)' =
+		let
+		    Fonte = (Parâmetro3 as binary) => let
+		        Fonte = Csv.Document(Parâmetro3,[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		        #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
+		    in
+		        #"Cabeçalhos Promovidos"
+		in
+		    Fonte
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transformar o Arquivo de Exemplo (3)""}" ]
+	lineageTag: 6cf5b895-5bfa-4a3a-9112-7c31eccf847c
+	queryGroup: 'Transformar Arquivo de d_procedimento\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Function
+
+expression 'Arquivo de Amostra (4)' =
+		let
+		    Fonte = #"Workshop pbi",
+		    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([Name] = "d_recepcionista.csv")),
+		    Navegação1 = #"Linhas Filtradas"{0}[Content]
+		in
+		    Navegação1
+	lineageTag: 040e5874-fbd5-4b82-8f71-8942a897e4f9
+	queryGroup: 'Transformar Arquivo de Workshop pbi (4)\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transformar o Arquivo de Exemplo (4)' =
+		let
+		    Fonte = Csv.Document(Parâmetro4,[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
+		in
+		    #"Cabeçalhos Promovidos"
+	lineageTag: 76526689-08a1-4766-afbe-87564ff964f1
+	queryGroup: 'Transformar Arquivo de Workshop pbi (4)'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transformar Arquivo (4)' =
+		let
+		    Fonte = (Parâmetro4 as binary) => let
+		        Fonte = Csv.Document(Parâmetro4,[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		        #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
+		    in
+		        #"Cabeçalhos Promovidos"
+		in
+		    Fonte
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transformar o Arquivo de Exemplo (4)""}" ]
+	lineageTag: 18857763-d01f-40d2-875d-1c597152199a
+	queryGroup: 'Transformar Arquivo de Workshop pbi (4)\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Function
+
+expression 'Arquivo de Amostra (5)' =
+		let
+		    Fonte = #"Workshop pbi",
+		    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([Name] = "d_unidade.csv")),
+		    Navegação1 = #"Linhas Filtradas"{0}[Content]
+		in
+		    Navegação1
+	lineageTag: b910bf25-4a37-44cd-bd8e-c649df9d13c1
+	queryGroup: 'Transformar Arquivo de Workshop pbi (5)\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transformar o Arquivo de Exemplo (5)' =
+		let
+		    Fonte = Csv.Document(Parâmetro5,[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
+		in
+		    #"Cabeçalhos Promovidos"
+	lineageTag: 88170ca3-6eaf-476c-9ba5-2e611239a552
+	queryGroup: 'Transformar Arquivo de Workshop pbi (5)'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transformar Arquivo (5)' =
+		let
+		    Fonte = (Parâmetro5) => let
+		        Fonte = Csv.Document(Parâmetro5,[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		        #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
+		    in
+		        #"Cabeçalhos Promovidos"
+		in
+		    Fonte
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transformar o Arquivo de Exemplo (5)""}" ]
+	lineageTag: 72c6d840-41c4-4c98-81f6-5843c834410f
+	queryGroup: 'Transformar Arquivo de Workshop pbi (5)\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Function
+
+expression 'Arquivo de Amostra (6)' =
+		let
+		    Fonte = #"Workshop pbi",
+		    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([Name] = "feriados_rj.csv")),
+		    Navegação1 = #"Linhas Filtradas"{0}[Content]
+		in
+		    Navegação1
+	lineageTag: 834bc362-942c-495b-bbcd-57243ed3b169
+	queryGroup: 'Transformar Arquivo de Workshop pbi (6)\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transformar o Arquivo de Exemplo (6)' =
+		let
+		    Fonte = Csv.Document(Parâmetro6,[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
+		in
+		    #"Cabeçalhos Promovidos"
+	lineageTag: 7b3a11d3-4a49-4949-89ee-fffff32196ac
+	queryGroup: 'Transformar Arquivo de Workshop pbi (6)'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transformar Arquivo (6)' =
+		let
+		    Fonte = (Parâmetro6) => let
+		        Fonte = Csv.Document(Parâmetro6,[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		        #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
+		    in
+		        #"Cabeçalhos Promovidos"
+		in
+		    Fonte
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transformar o Arquivo de Exemplo (6)""}" ]
+	lineageTag: bc9d321e-8653-42b3-8e4f-68811c09af0d
+	queryGroup: 'Transformar Arquivo de Workshop pbi (6)\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Function
+
+expression 'Arquivo de Amostra (7)' =
+		let
+		    Fonte = #"Workshop pbi",
+		    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([Name] = "f_atendimento.csv")),
+		    Navegação1 = #"Linhas Filtradas"{0}[Content]
+		in
+		    Navegação1
+	lineageTag: f2282994-e2a6-46d8-9562-2dda3f350847
+	queryGroup: 'Transformar Arquivo de Workshop pbi (7)\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transformar o Arquivo de Exemplo (7)' =
+		let
+		    Fonte = Csv.Document(Parâmetro7,[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
+		in
+		    #"Cabeçalhos Promovidos"
+	lineageTag: 7b7bb50a-0165-477a-9cfd-bc1091d73965
+	queryGroup: 'Transformar Arquivo de Workshop pbi (7)'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transformar Arquivo (7)' =
+		let
+		    Fonte = (Parâmetro7) => let
+		        Fonte = Csv.Document(Parâmetro7,[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		        #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
+		    in
+		        #"Cabeçalhos Promovidos"
+		in
+		    Fonte
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transformar o Arquivo de Exemplo (7)""}" ]
+	lineageTag: bb83ae08-983f-4520-9dab-ed6395ccb793
+	queryGroup: 'Transformar Arquivo de Workshop pbi (7)\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Function
+
+expression 'Arquivo de Amostra (8)' =
+		let
+		    Fonte = #"Workshop pbi",
+		    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([Name] = "f_meta.csv")),
+		    Navegação1 = #"Linhas Filtradas"{0}[Content]
+		in
+		    Navegação1
+	lineageTag: 4fd2b10a-8c43-4475-9899-ce5867021eac
+	queryGroup: 'Transformar Arquivo de f_meta\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transformar o Arquivo de Exemplo (8)' =
+		let
+		    Fonte = Csv.Document(Parâmetro8,[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
+		in
+		    #"Cabeçalhos Promovidos"
+	lineageTag: 7b59fe98-7937-41a8-8f7c-af93b8e610f7
+	queryGroup: 'Transformar Arquivo de f_meta'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transformar Arquivo (8)' =
+		let
+		    Fonte = (Parâmetro8) => let
+		        Fonte = Csv.Document(Parâmetro8,[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		        #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
+		    in
+		        #"Cabeçalhos Promovidos"
+		in
+		    Fonte
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transformar o Arquivo de Exemplo (8)""}" ]
+	lineageTag: 4cdda43e-9c5d-4e38-88b5-c0d687ef76c4
+	queryGroup: 'Transformar Arquivo de f_meta\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Function
+
+expression 'Workshop pbi' =
+		let
+		    Fonte = Folder.Files("C:\Users\Cliente\OneDrive\Documentos\Workshop pbi")
+		in
+		    Fonte
+	lineageTag: 039fcb95-ffd8-4d9a-a0d2-378cf083048c
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

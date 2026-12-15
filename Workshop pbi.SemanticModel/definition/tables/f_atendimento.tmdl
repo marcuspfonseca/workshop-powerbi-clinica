@@ -1,0 +1,112 @@
+table f_atendimento
+	lineageTag: 2d7a9a19-5f73-4cc9-b77f-05330ef83ba8
+
+	column 'Data/Hora Atendimento'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: dafa6803-b1d6-4332-82f7-34258c1b9b65
+		summarizeBy: none
+		sourceColumn: Data/Hora Atendimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Atendimento'
+		dataType: string
+		lineageTag: 83f9d5fd-d73c-43b8-b85e-2afde54cc880
+		summarizeBy: none
+		sourceColumn: ID Atendimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Paciente'
+		dataType: string
+		lineageTag: cbace5ad-3947-4555-af27-b8b80a856ca7
+		summarizeBy: none
+		sourceColumn: ID Paciente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Unidade'
+		dataType: int64
+		formatString: 0
+		lineageTag: 785196a1-6511-4afb-b778-9ccba7e3ecc8
+		summarizeBy: sum
+		sourceColumn: ID Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Recepcionista'
+		dataType: int64
+		formatString: 0
+		lineageTag: 34ef1a09-e2ec-4be5-a889-e6593fe3b465
+		summarizeBy: sum
+		sourceColumn: ID Recepcionista
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Convênio'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e9d915b-5459-4c08-8306-47bc67371e25
+		summarizeBy: sum
+		sourceColumn: ID Convênio
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Procedimento'
+		dataType: int64
+		formatString: 0
+		lineageTag: c6ff3b6b-2ec3-4d51-a5dc-649b2164fd63
+		summarizeBy: sum
+		sourceColumn: ID Procedimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtde Item'
+		dataType: int64
+		formatString: 0
+		lineageTag: 85b711e3-dd93-492e-af6c-bbc57b139ea6
+		summarizeBy: sum
+		sourceColumn: Qtde Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor
+		dataType: double
+		lineageTag: 9c9eb6b3-ce62-4e1a-a2d1-f845a3ef6e49
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Data/Hora Liberação'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9330769a-2515-4031-9a84-ff18f4bf3f81
+		summarizeBy: none
+		sourceColumn: Data/Hora Liberação
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_atendimento = m
+		mode: import
+		source =
+				let
+				    Fonte = #"Workshop pbi",
+				    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([Name] = "f_atendimento.csv")),
+				    #"Arquivos Ocultos Filtrados1" = Table.SelectRows(#"Linhas Filtradas", each [Attributes]?[Hidden]? <> true),
+				    #"Invocar Função Personalizada1" = Table.AddColumn(#"Arquivos Ocultos Filtrados1", "Transformar Arquivo (7)", each #"Transformar Arquivo (7)"([Content])),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Invocar Função Personalizada1", {"Name", "Nome da Origem"}),
+				    #"Outras Colunas Removidas1" = Table.SelectColumns(#"Colunas Renomeadas1", {"Nome da Origem", "Transformar Arquivo (7)"}),
+				    #"Coluna de Tabela Expandida1" = Table.ExpandTableColumn(#"Outras Colunas Removidas1", "Transformar Arquivo (7)", Table.ColumnNames(#"Transformar Arquivo (7)"(#"Arquivo de Amostra (7)"))),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Coluna de Tabela Expandida1",{{"Nome da Origem", type text}, {"Data/Hora Atendimento", type datetime}, {"ID Atendimento", type text}, {"ID Paciente", type text}, {"ID Unidade", Int64.Type}, {"ID Recepcionista", Int64.Type}, {"ID Convênio", Int64.Type}, {"ID Procedimento", Int64.Type}, {"Qtde Item", Int64.Type}, {"Valor", type number}, {"Data/Hora Liberação", type datetime}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Nome da Origem"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

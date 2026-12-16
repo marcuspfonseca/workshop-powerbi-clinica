@@ -53,13 +53,26 @@ table d_paciente
 		annotation SummarizationSetBy = Automatic
 
 	column 'Data de Cadastro'
-		dataType: int64
-		formatString: 0
+		dataType: dateTime
+		formatString: dd/mm/yyyy
 		lineageTag: 2f63e270-8486-41be-8e14-1425b2288e78
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Data de Cadastro
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	hierarchy 'Cidade > Bairro'
+		lineageTag: 6ace6741-b087-4925-abd6-82a6ed09f52a
+
+		level Cidade
+			lineageTag: 2d4b479a-4b38-445d-bffa-705f9fba8f7f
+			column: Cidade
+
+		level Bairro
+			lineageTag: e7680fed-6a8d-460e-b634-5dc7171705ab
+			column: Bairro
 
 	partition d_paciente = m
 		mode: import
@@ -72,10 +85,11 @@ table d_paciente
 				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Invocar Função Personalizada1", {"Name", "Nome da Origem"}),
 				    #"Outras Colunas Removidas1" = Table.SelectColumns(#"Colunas Renomeadas1", {"Nome da Origem", "Transformar Arquivo (2)"}),
 				    #"Coluna de Tabela Expandida1" = Table.ExpandTableColumn(#"Outras Colunas Removidas1", "Transformar Arquivo (2)", Table.ColumnNames(#"Transformar Arquivo (2)"(#"Arquivo de Amostra (2)"))),
-				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Coluna de Tabela Expandida1",{{"Nome da Origem", type text}, {"ID Paciente", type text}, {"Data de Nascimento", type date}, {"Sexo", type text}, {"Bairro", type text}, {"Cidade", type text}, {"UF", type text}, {"Data de Cadastro", Int64.Type}}),
-				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Nome da Origem"})
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Coluna de Tabela Expandida1",{{"Nome da Origem", type text}, {"ID Paciente", type text}, {"Data de Nascimento", type date}, {"Sexo", type text}, {"Bairro", type text}, {"Cidade", type text}, {"UF", type text}, {"Data de Cadastro", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Nome da Origem"}),
+				    #"Data de Cadastro" = Table.TransformColumns(#"Colunas Removidas", {{"Data de Cadastro", each Date.FromText(_, [Format = "yyyyMMdd"]), type date}})
 				in
-				    #"Colunas Removidas"
+				    #"Data de Cadastro"
 
 	annotation PBI_NavigationStepName = Navegação
 

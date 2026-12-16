@@ -14,16 +14,17 @@ table f_meta
 
 	column 'ID Unidade'
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 45b2bee0-fbf7-475e-8e39-a7dc0dab1988
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: ID Unidade
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column 'Meta Faturamento'
-		dataType: int64
-		formatString: 0
+		dataType: decimal
+		formatString: \R$ #,0.00
 		lineageTag: a5e58de1-e31e-4281-8d46-f5ef314f10d9
 		summarizeBy: sum
 		sourceColumn: Meta Faturamento
@@ -50,7 +51,7 @@ table f_meta
 				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Invocar Função Personalizada1", {"Name", "Nome da Origem"}),
 				    #"Outras Colunas Removidas1" = Table.SelectColumns(#"Colunas Renomeadas1", {"Nome da Origem", "Transformar Arquivo (8)"}),
 				    #"Coluna de Tabela Expandida1" = Table.ExpandTableColumn(#"Outras Colunas Removidas1", "Transformar Arquivo (8)", Table.ColumnNames(#"Transformar Arquivo (8)"(#"Arquivo de Amostra (8)"))),
-				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Coluna de Tabela Expandida1",{{"Nome da Origem", type text}, {"Mês", type date}, {"ID Unidade", Int64.Type}, {"Meta Faturamento", Int64.Type}, {"Meta Atendimentos", Int64.Type}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Coluna de Tabela Expandida1",{{"Nome da Origem", type text}, {"Mês", type date}, {"ID Unidade", Int64.Type}, {"Meta Faturamento", Currency.Type}, {"Meta Atendimentos", Int64.Type}}),
 				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Nome da Origem"})
 				in
 				    #"Colunas Removidas"

@@ -54,7 +54,7 @@ expression 'Arquivo de Amostra' =
 
 expression 'Transformar o Arquivo de Exemplo' =
 		let
-		    Fonte = Csv.Document(Parâmetro1,[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    Fonte = Csv.Document(Parâmetro1,[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
 		in
 		    #"Cabeçalhos Promovidos"
@@ -66,7 +66,7 @@ expression 'Transformar o Arquivo de Exemplo' =
 expression 'Transformar Arquivo' =
 		let
 		    Fonte = (Parâmetro1 as binary) => let
-		    Fonte = Csv.Document(Parâmetro1,[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    Fonte = Csv.Document(Parâmetro1,[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
 		in
 		    #"Cabeçalhos Promovidos"
@@ -92,7 +92,7 @@ expression 'Arquivo de Amostra (2)' =
 
 expression 'Transformar o Arquivo de Exemplo (2)' =
 		let
-		    Fonte = Csv.Document(Parâmetro2,[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    Fonte = Csv.Document(Parâmetro2,[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
 		in
 		    #"Cabeçalhos Promovidos"
@@ -104,7 +104,7 @@ expression 'Transformar o Arquivo de Exemplo (2)' =
 expression 'Transformar Arquivo (2)' =
 		let
 		    Fonte = (Parâmetro2 as binary) => let
-		    Fonte = Csv.Document(Parâmetro2,[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    Fonte = Csv.Document(Parâmetro2,[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
 		in
 		    #"Cabeçalhos Promovidos"
@@ -114,7 +114,7 @@ expression 'Transformar Arquivo (2)' =
 	lineageTag: 295e1d66-c04d-4995-95ed-1e48d64394ec
 	queryGroup: 'Transformar Arquivo de Workshop pbi (3)\Consultas Auxiliares'
 
-	annotation PBI_ResultType = Exception
+	annotation PBI_ResultType = Function
 
 expression 'Arquivo de Amostra (3)' =
 		let
@@ -130,7 +130,7 @@ expression 'Arquivo de Amostra (3)' =
 
 expression 'Transformar o Arquivo de Exemplo (3)' =
 		let
-		    Fonte = Csv.Document(Parâmetro3,[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    Fonte = Csv.Document(Parâmetro3,[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
 		in
 		    #"Cabeçalhos Promovidos"
@@ -142,7 +142,7 @@ expression 'Transformar o Arquivo de Exemplo (3)' =
 expression 'Transformar Arquivo (3)' =
 		let
 		    Fonte = (Parâmetro3 as binary) => let
-		    Fonte = Csv.Document(Parâmetro3,[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    Fonte = Csv.Document(Parâmetro3,[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
 		in
 		    #"Cabeçalhos Promovidos"
@@ -168,7 +168,7 @@ expression 'Arquivo de Amostra (4)' =
 
 expression 'Transformar o Arquivo de Exemplo (4)' =
 		let
-		    Fonte = Csv.Document(Parâmetro4,[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    Fonte = Csv.Document(Parâmetro4,[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
 		in
 		    #"Cabeçalhos Promovidos"
@@ -180,7 +180,7 @@ expression 'Transformar o Arquivo de Exemplo (4)' =
 expression 'Transformar Arquivo (4)' =
 		let
 		    Fonte = (Parâmetro4 as binary) => let
-		    Fonte = Csv.Document(Parâmetro4,[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    Fonte = Csv.Document(Parâmetro4,[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
 		in
 		    #"Cabeçalhos Promovidos"
@@ -190,7 +190,7 @@ expression 'Transformar Arquivo (4)' =
 	lineageTag: 18857763-d01f-40d2-875d-1c597152199a
 	queryGroup: 'Transformar Arquivo de Workshop pbi (4)\Consultas Auxiliares'
 
-	annotation PBI_ResultType = Exception
+	annotation PBI_ResultType = Function
 
 expression 'Arquivo de Amostra (5)' =
 		let
@@ -206,7 +206,7 @@ expression 'Arquivo de Amostra (5)' =
 
 expression 'Transformar o Arquivo de Exemplo (5)' =
 		let
-		    Fonte = Csv.Document(Parâmetro5,[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    Fonte = Csv.Document(Parâmetro5,[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
 		in
 		    #"Cabeçalhos Promovidos"
@@ -218,7 +218,7 @@ expression 'Transformar o Arquivo de Exemplo (5)' =
 expression 'Transformar Arquivo (5)' =
 		let
 		    Fonte = (Parâmetro5 as binary) => let
-		    Fonte = Csv.Document(Parâmetro5,[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    Fonte = Csv.Document(Parâmetro5,[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
 		in
 		    #"Cabeçalhos Promovidos"
@@ -228,7 +228,7 @@ expression 'Transformar Arquivo (5)' =
 	lineageTag: 72c6d840-41c4-4c98-81f6-5843c834410f
 	queryGroup: 'Transformar Arquivo de Workshop pbi (5)\Consultas Auxiliares'
 
-	annotation PBI_ResultType = Exception
+	annotation PBI_ResultType = Function
 
 expression 'Arquivo de Amostra (7)' =
 		let
@@ -282,7 +282,7 @@ expression 'Arquivo de Amostra (8)' =
 
 expression 'Transformar o Arquivo de Exemplo (8)' =
 		let
-		    Fonte = Csv.Document(Parâmetro8,[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    Fonte = Csv.Document(Parâmetro8,[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
 		in
 		    #"Cabeçalhos Promovidos"
@@ -294,7 +294,7 @@ expression 'Transformar o Arquivo de Exemplo (8)' =
 expression 'Transformar Arquivo (8)' =
 		let
 		    Fonte = (Parâmetro8 as binary) => let
-		    Fonte = Csv.Document(Parâmetro8,[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    Fonte = Csv.Document(Parâmetro8,[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
 		in
 		    #"Cabeçalhos Promovidos"

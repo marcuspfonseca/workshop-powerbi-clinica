@@ -5,10 +5,10 @@ table d_unidade
 		dataType: int64
 		formatString: 0
 		lineageTag: 90836b13-c7db-45d2-a79d-35605e1d50a3
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: ID Unidade
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column Unidade
 		dataType: string

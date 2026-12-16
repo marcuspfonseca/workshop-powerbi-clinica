@@ -5,10 +5,10 @@ table d_convenio
 		dataType: int64
 		formatString: 0
 		lineageTag: 92938df3-2969-4b37-beb9-9cd0082e17f4
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: ID Convênio
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column Convênio
 		dataType: string
@@ -54,10 +54,10 @@ table d_convenio
 		dataType: int64
 		formatString: 0
 		lineageTag: fa345b1b-1dd7-43ab-aa85-1be5920d04f3
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Prazo de Pagamento (dias)
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column 'Exige Autorização Prévia'
 		dataType: string

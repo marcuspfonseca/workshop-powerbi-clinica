@@ -5,10 +5,10 @@ table d_recepcionista
 		dataType: int64
 		formatString: 0
 		lineageTag: 63935655-3275-4224-836e-901be117be2c
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: ID Recepcionista
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column Recepcionista
 		dataType: string
@@ -38,10 +38,10 @@ table d_recepcionista
 		dataType: int64
 		formatString: 0
 		lineageTag: 7976db36-66fc-4cae-9cf0-12fdb74f7725
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: ID Unidade
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column Turno
 		dataType: string

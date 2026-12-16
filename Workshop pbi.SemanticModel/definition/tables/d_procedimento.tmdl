@@ -5,10 +5,10 @@ table d_procedimento
 		dataType: int64
 		formatString: 0
 		lineageTag: eb507bb7-4449-4bb0-82dc-dc9b5b3a6f6e
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: ID Procedimento
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column Procedimento
 		dataType: string
@@ -54,10 +54,10 @@ table d_procedimento
 		dataType: int64
 		formatString: 0
 		lineageTag: 299aa500-ab4f-43cd-8b46-724342125928
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Prazo (dias úteis)
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column Realização
 		dataType: string
@@ -76,14 +76,13 @@ table d_procedimento
 		annotation SummarizationSetBy = Automatic
 
 	column 'Preço Particular (R$)'
-		dataType: double
+		dataType: decimal
+		formatString: \R$ #,0.00
 		lineageTag: 3bc713d1-0756-4a46-b9e0-1e7fa3c5cf28
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Preço Particular (R$)
 
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation SummarizationSetBy = User
 
 	column Status
 		dataType: string
@@ -104,7 +103,7 @@ table d_procedimento
 				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Invocar Função Personalizada1", {"Name", "Nome da Origem"}),
 				    #"Outras Colunas Removidas1" = Table.SelectColumns(#"Colunas Renomeadas1", {"Nome da Origem", "Transformar Arquivo (3)"}),
 				    #"Coluna de Tabela Expandida1" = Table.ExpandTableColumn(#"Outras Colunas Removidas1", "Transformar Arquivo (3)", Table.ColumnNames(#"Transformar Arquivo (3)"(#"Arquivo de Amostra (3)"))),
-				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Coluna de Tabela Expandida1",{{"Nome da Origem", type text}, {"ID Procedimento", Int64.Type}, {"Procedimento", type text}, {"Código Interno", type text}, {"Setor", type text}, {"Material Biológico", type text}, {"Jejum", type text}, {"Prazo (dias úteis)", Int64.Type}, {"Realização", type text}, {"Complexidade", type text}, {"Preço Particular (R$)", type number}, {"Status", type text}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Coluna de Tabela Expandida1",{{"Nome da Origem", type text}, {"ID Procedimento", Int64.Type}, {"Procedimento", type text}, {"Código Interno", type text}, {"Setor", type text}, {"Material Biológico", type text}, {"Jejum", type text}, {"Prazo (dias úteis)", Int64.Type}, {"Realização", type text}, {"Complexidade", type text}, {"Preço Particular (R$)", Currency.Type}, {"Status", type text}}, "pt-BR"),
 				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Nome da Origem"})
 				in
 				    #"Colunas Removidas"

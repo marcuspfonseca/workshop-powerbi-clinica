@@ -3,6 +3,7 @@ table f_atendimento
 
 	column 'Data/Hora Atendimento'
 		dataType: dateTime
+		isHidden
 		formatString: General Date
 		lineageTag: dafa6803-b1d6-4332-82f7-34258c1b9b65
 		summarizeBy: none
@@ -20,68 +21,74 @@ table f_atendimento
 
 	column 'ID Paciente'
 		dataType: string
+		isHidden
 		lineageTag: cbace5ad-3947-4555-af27-b8b80a856ca7
 		summarizeBy: none
 		sourceColumn: ID Paciente
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column 'ID Unidade'
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 785196a1-6511-4afb-b778-9ccba7e3ecc8
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: ID Unidade
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column 'ID Recepcionista'
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 34ef1a09-e2ec-4be5-a889-e6593fe3b465
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: ID Recepcionista
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column 'ID Convênio'
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 6e9d915b-5459-4c08-8306-47bc67371e25
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: ID Convênio
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column 'ID Procedimento'
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: c6ff3b6b-2ec3-4d51-a5dc-649b2164fd63
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: ID Procedimento
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column 'Qtde Item'
 		dataType: int64
 		formatString: 0
 		lineageTag: 85b711e3-dd93-492e-af6c-bbc57b139ea6
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Qtde Item
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column Valor
 		dataType: decimal
 		formatString: \R$ #,0.00
 		lineageTag: 9c9eb6b3-ce62-4e1a-a2d1-f845a3ef6e49
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Valor
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column 'Data/Hora Liberação'
 		dataType: dateTime
+		isHidden
 		formatString: General Date
 		lineageTag: 9330769a-2515-4031-9a84-ff18f4bf3f81
 		summarizeBy: none

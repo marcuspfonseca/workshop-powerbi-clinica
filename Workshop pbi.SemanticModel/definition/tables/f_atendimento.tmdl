@@ -118,6 +118,79 @@ table f_atendimento
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// Idade do paciente em anos completos na data do atendimento
+	column 'Idade no Atendimento' =
+			VAR _Nasc = RELATED ( d_paciente[Data de Nascimento] )
+			VAR _Data = f_atendimento[Data Atendimento]
+			VAR _Anos = YEAR ( _Data ) - YEAR ( _Nasc )
+			VAR _JaFezAniversario =
+			    MONTH ( _Data ) * 100 + DAY ( _Data ) >= MONTH ( _Nasc ) * 100 + DAY ( _Nasc )
+			RETURN
+			    IF ( NOT ISBLANK ( _Nasc ), _Anos - IF ( _JaFezAniversario, 0, 1 ) )
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Pacientes
+		lineageTag: 071b08d1-c06f-4c61-bf90-24873858ffff
+		summarizeBy: none
+
+		annotation CatalogoID = C01
+
+	/// Dias úteis entre o atendimento e a liberação do laudo
+	column 'Dias Úteis até a Liberação' =
+			VAR _Lib = f_atendimento[Data Liberação]
+			VAR _IndiceAtendimento =
+			    LOOKUPVALUE ( 'Calendário'[Índice Dia Útil], 'Calendário'[Data], f_atendimento[Data Atendimento] )
+			VAR _IndiceLiberacao =
+			    LOOKUPVALUE ( 'Calendário'[Índice Dia Útil], 'Calendário'[Data], _Lib )
+			RETURN
+			    IF ( NOT ISBLANK ( _Lib ), _IndiceLiberacao - _IndiceAtendimento )
+		dataType: int64
+		formatString: 0
+		displayFolder: Laudos
+		lineageTag: 184bd19c-3703-4855-901a-9205b0abfeea
+		summarizeBy: none
+
+		annotation CatalogoID = C03
+
+	/// Faixa de idade do paciente na data do atendimento: 0-17, 18-39, 40-59, 60+
+	column 'Faixa Etária' =
+			VAR _Idade = f_atendimento[Idade no Atendimento]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _Idade ), BLANK (),
+			        _Idade <= 17, "0-17",
+			        _Idade <= 39, "18-39",
+			        _Idade <= 59, "40-59",
+			        "60+"
+			    )
+		dataType: string
+		displayFolder: Pacientes
+		lineageTag: ae004b4b-1688-4883-a4d6-13bf20672853
+		summarizeBy: none
+
+		annotation CatalogoID = C02
+
+	/// O laudo saiu dentro do prazo do exame, em dias úteis
+	column 'Laudo no Prazo' =
+			VAR _Setor = RELATED ( d_procedimento[Setor] )
+			VAR _Prazo = RELATED ( d_procedimento[Prazo (dias úteis)] )
+			RETURN
+			    IF (
+			        _Setor <> "Atendimento"
+			            && f_atendimento[Qtde Item] > 0
+			            && NOT ISBLANK ( f_atendimento[Data Liberação] ),
+			        IF ( f_atendimento[Dias Úteis até a Liberação] <= _Prazo, 1, 0 )
+			    )
+		dataType: int64
+		formatString: """Sim"";""Sim"";""Não"""
+		displayFolder: Laudos
+		lineageTag: 86bfe6a2-41c0-4bdd-9f40-78810a223680
+		summarizeBy: none
+
+		annotation CatalogoID = C04
+
 	partition f_atendimento = m
 		mode: import
 		source =

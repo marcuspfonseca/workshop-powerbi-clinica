@@ -1,6 +1,7 @@
 model Model
 	culture: pt-BR
 	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
 	sourceQueryCulture: pt-BR
 	valueFilterBehavior: independent
 	dataAccessOptions
@@ -67,7 +68,7 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_QueryOrder = ["Workshop pbi","d_convenio","Arquivo de Amostra","Parâmetro1","Transformar o Arquivo de Exemplo","Transformar Arquivo","d_paciente","Arquivo de Amostra (2)","Parâmetro2","Transformar o Arquivo de Exemplo (2)","Transformar Arquivo (2)","d_procedimento","Arquivo de Amostra (3)","Parâmetro3","Transformar o Arquivo de Exemplo (3)","Transformar Arquivo (3)","d_recepcionista","Arquivo de Amostra (4)","Parâmetro4","Transformar o Arquivo de Exemplo (4)","Transformar Arquivo (4)","d_unidade","Arquivo de Amostra (5)","Parâmetro5","Transformar o Arquivo de Exemplo (5)","Transformar Arquivo (5)","f_atendimento","Arquivo de Amostra (7)","Parâmetro7","Transformar o Arquivo de Exemplo (7)","Transformar Arquivo (7)","f_meta","Arquivo de Amostra (8)","Parâmetro8","Transformar o Arquivo de Exemplo (8)","Transformar Arquivo (8)","feriados_rj","Calendário"]
 
-annotation PBI_ProTooling = ["DevMode"]
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
 
 ref table d_convenio
 ref table d_paciente
@@ -77,6 +78,8 @@ ref table d_unidade
 ref table f_atendimento
 ref table f_meta
 ref table Calendário
+ref table _Medidas
+ref table 'Comparação de Período'
 
 ref cultureInfo pt-BR
 

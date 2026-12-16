@@ -1,0 +1,52 @@
+table 'Comparação de Período'
+
+	/// Compara a medida com o mês anterior e o ano anterior, até o mesmo dia no mês aberto. Pelo catálogo, aplica-se a M01 Atendimentos, M03 Faturamento Faturado, M05 Pacientes Atendidos, M07 Pacientes Novos, M14 Ticket Médio, M17 % Meta Faturamento e M18 % Meta Atendimentos (M17 e M18 ainda pendentes). O grupo não restringe sozinho: aplicado a outra medida, calcula do mesmo jeito.
+	calculationGroup
+
+		/// A medida no mês anterior, até o mesmo dia no mês aberto
+		calculationItem 'Mês Anterior' =
+				VAR _Ultima = [Data da Última Atualização]
+				VAR _Datas =
+				    FILTER ( VALUES ( 'Calendário'[Data] ), 'Calendário'[Data] <= _Ultima )
+				RETURN
+				    CALCULATE ( SELECTEDMEASURE (), DATEADD ( _Datas, -1, MONTH ) )
+
+		/// Variação % da medida contra o mês anterior, até o mesmo dia no mês aberto
+		calculationItem 'Var % Mês Anterior' =
+				VAR _Ultima = [Data da Última Atualização]
+				VAR _Datas =
+				    FILTER ( VALUES ( 'Calendário'[Data] ), 'Calendário'[Data] <= _Ultima )
+				VAR _Atual = SELECTEDMEASURE ()
+				VAR _Anterior =
+				    CALCULATE ( SELECTEDMEASURE (), DATEADD ( _Datas, -1, MONTH ) )
+				RETURN
+				    DIVIDE ( _Atual - _Anterior, _Anterior )
+
+			formatStringDefinition = "0.0%"
+
+		/// A medida no ano anterior, até o mesmo dia no mês aberto
+		calculationItem 'Ano Anterior' =
+				VAR _Ultima = [Data da Última Atualização]
+				VAR _Datas =
+				    FILTER ( VALUES ( 'Calendário'[Data] ), 'Calendário'[Data] <= _Ultima )
+				RETURN
+				    CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( _Datas ) )
+
+		/// Variação % da medida contra o ano anterior, até o mesmo dia no mês aberto
+		calculationItem 'Var % Ano Anterior' =
+				VAR _Ultima = [Data da Última Atualização]
+				VAR _Datas =
+				    FILTER ( VALUES ( 'Calendário'[Data] ), 'Calendário'[Data] <= _Ultima )
+				VAR _Atual = SELECTEDMEASURE ()
+				VAR _Anterior =
+				    CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( _Datas ) )
+				RETURN
+				    DIVIDE ( _Atual - _Anterior, _Anterior )
+
+			formatStringDefinition = "0.0%"
+
+	column Comparação
+		dataType: string
+
+	partition 'Partition_Comparação de Período' = calculationGroup
+

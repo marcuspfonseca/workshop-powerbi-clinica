@@ -62,7 +62,7 @@ Se já existir uma tabela de medidas com outro nome, ou medidas do catálogo em 
 | `DAX (rascunho)` | `expression` | Veja o Passo 4 |
 | `Filtros e exceções` = "Oculta" | `isHidden: true` | Hoje só a C01 (Idade no Atendimento) |
 
-Colunas calculadas: tipo de dado pelo resultado. C01 e C03 → `int64` com `summarizeBy: none`. C02 → `string`. C04 → `boolean` com o formato `"Sim";"Sim";"Não"`.
+Colunas calculadas: tipo de dado pelo resultado. C01 e C03 → `int64` com `summarizeBy: none`. C02 → `string`. C04 → `int64` (1 = no prazo, 0 = fora, vazio = sem laudo) com `summarizeBy: none` e o formato `"Sim";"Sim";"Não"`. **Nunca `boolean`:** coluna booleana calculada transforma `BLANK()` em Falso, e taxas, cancelados e pendentes passariam a contar como laudo fora do prazo (o % no prazo cai uns 3 pontos).
 
 ## Passo 4: do rascunho ao DAX final
 

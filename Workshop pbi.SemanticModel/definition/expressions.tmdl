@@ -28,12 +28,6 @@ expression Parâmetro5 = #"Arquivo de Amostra (5)" meta [IsParameterQuery=true, 
 
 	annotation PBI_ResultType = Binary
 
-expression Parâmetro6 = #"Arquivo de Amostra (6)" meta [IsParameterQuery=true, BinaryIdentifier=#"Arquivo de Amostra (6)", Type="Binary", IsParameterQueryRequired=true]
-	lineageTag: 38b50e79-a415-4b6e-9296-47a275157a96
-	queryGroup: 'Transformar Arquivo de Workshop pbi (6)\Consultas Auxiliares'
-
-	annotation PBI_ResultType = Binary
-
 expression Parâmetro7 = #"Arquivo de Amostra (7)" meta [IsParameterQuery=true, BinaryIdentifier=#"Arquivo de Amostra (7)", Type="Binary", IsParameterQueryRequired=true]
 	lineageTag: 6199a373-da01-4497-b7fe-a4c1a77ce6a1
 	queryGroup: 'Transformar Arquivo de Workshop pbi (7)\Consultas Auxiliares'
@@ -236,44 +230,6 @@ expression 'Transformar Arquivo (5)' =
 
 	annotation PBI_ResultType = Exception
 
-expression 'Arquivo de Amostra (6)' =
-		let
-		    Fonte = #"Workshop pbi",
-		    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([Name] = "feriados_rj.csv")),
-		    Navegação1 = #"Linhas Filtradas"{0}[Content]
-		in
-		    Navegação1
-	lineageTag: 834bc362-942c-495b-bbcd-57243ed3b169
-	queryGroup: 'Transformar Arquivo de Workshop pbi (6)\Consultas Auxiliares'
-
-	annotation PBI_ResultType = Binary
-
-expression 'Transformar o Arquivo de Exemplo (6)' =
-		let
-		    Fonte = Csv.Document(Parâmetro6,[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
-		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
-		in
-		    #"Cabeçalhos Promovidos"
-	lineageTag: 7b3a11d3-4a49-4949-89ee-fffff32196ac
-	queryGroup: 'Transformar Arquivo de Workshop pbi (6)'
-
-	annotation PBI_ResultType = Table
-
-expression 'Transformar Arquivo (6)' =
-		let
-		    Fonte = (Parâmetro6 as binary) => let
-		    Fonte = Csv.Document(Parâmetro6,[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
-		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
-		in
-		    #"Cabeçalhos Promovidos"
-		in
-		    Fonte
-	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transformar o Arquivo de Exemplo (6)""}" ]
-	lineageTag: bc9d321e-8653-42b3-8e4f-68811c09af0d
-	queryGroup: 'Transformar Arquivo de Workshop pbi (6)\Consultas Auxiliares'
-
-	annotation PBI_ResultType = Exception
-
 expression 'Arquivo de Amostra (7)' =
 		let
 		    Fonte = #"Workshop pbi",
@@ -288,7 +244,7 @@ expression 'Arquivo de Amostra (7)' =
 
 expression 'Transformar o Arquivo de Exemplo (7)' =
 		let
-		    Fonte = Csv.Document(Parâmetro7,[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    Fonte = Csv.Document(Parâmetro7,[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
 		in
 		    #"Cabeçalhos Promovidos"
@@ -300,7 +256,7 @@ expression 'Transformar o Arquivo de Exemplo (7)' =
 expression 'Transformar Arquivo (7)' =
 		let
 		    Fonte = (Parâmetro7 as binary) => let
-		    Fonte = Csv.Document(Parâmetro7,[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    Fonte = Csv.Document(Parâmetro7,[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
 		in
 		    #"Cabeçalhos Promovidos"
@@ -310,7 +266,7 @@ expression 'Transformar Arquivo (7)' =
 	lineageTag: bb83ae08-983f-4520-9dab-ed6395ccb793
 	queryGroup: 'Transformar Arquivo de Workshop pbi (7)\Consultas Auxiliares'
 
-	annotation PBI_ResultType = Exception
+	annotation PBI_ResultType = Function
 
 expression 'Arquivo de Amostra (8)' =
 		let
@@ -358,6 +314,17 @@ expression 'Workshop pbi' =
 	lineageTag: 039fcb95-ffd8-4d9a-a0d2-378cf083048c
 
 	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression feriados_rj =
+		let
+		    Fonte = Csv.Document(File.Contents("C:\Users\Cliente\OneDrive\Documentos\Workshop pbi\feriados_rj.csv"), [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+		    Tipos = Table.TransformColumnTypes(Cabecalhos, {{"Data", type date}, {"Feriado", type text}, {"Abrangência", type text}})
+		in
+		    Tipos
+	lineageTag: bc3ee22f-334a-4503-aa7e-a1a2603b65fa
 
 	annotation PBI_ResultType = Table
 

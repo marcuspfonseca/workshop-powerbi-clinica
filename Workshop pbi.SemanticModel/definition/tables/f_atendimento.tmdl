@@ -72,14 +72,13 @@ table f_atendimento
 		annotation SummarizationSetBy = Automatic
 
 	column Valor
-		dataType: double
+		dataType: decimal
+		formatString: \R$ #,0.00
 		lineageTag: 9c9eb6b3-ce62-4e1a-a2d1-f845a3ef6e49
 		summarizeBy: sum
 		sourceColumn: Valor
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column 'Data/Hora Liberação'
 		dataType: dateTime
@@ -89,6 +88,28 @@ table f_atendimento
 		sourceColumn: Data/Hora Liberação
 
 		annotation SummarizationSetBy = Automatic
+
+	column 'Data Atendimento'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 1c10116e-2f96-414c-a7bb-840fa159f571
+		summarizeBy: none
+		sourceColumn: Data Atendimento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Data Liberação'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: b5dec63e-23c0-4b39-ab62-8f9e516f3632
+		summarizeBy: none
+		sourceColumn: Data Liberação
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	partition f_atendimento = m
 		mode: import
@@ -101,10 +122,12 @@ table f_atendimento
 				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Invocar Função Personalizada1", {"Name", "Nome da Origem"}),
 				    #"Outras Colunas Removidas1" = Table.SelectColumns(#"Colunas Renomeadas1", {"Nome da Origem", "Transformar Arquivo (7)"}),
 				    #"Coluna de Tabela Expandida1" = Table.ExpandTableColumn(#"Outras Colunas Removidas1", "Transformar Arquivo (7)", Table.ColumnNames(#"Transformar Arquivo (7)"(#"Arquivo de Amostra (7)"))),
-				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Coluna de Tabela Expandida1",{{"Nome da Origem", type text}, {"Data/Hora Atendimento", type datetime}, {"ID Atendimento", type text}, {"ID Paciente", type text}, {"ID Unidade", Int64.Type}, {"ID Recepcionista", Int64.Type}, {"ID Convênio", Int64.Type}, {"ID Procedimento", Int64.Type}, {"Qtde Item", Int64.Type}, {"Valor", type number}, {"Data/Hora Liberação", type datetime}}),
-				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Nome da Origem"})
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Coluna de Tabela Expandida1",{{"Nome da Origem", type text}, {"Data/Hora Atendimento", type datetime}, {"ID Atendimento", type text}, {"ID Paciente", type text}, {"ID Unidade", Int64.Type}, {"ID Recepcionista", Int64.Type}, {"ID Convênio", Int64.Type}, {"ID Procedimento", Int64.Type}, {"Qtde Item", Int64.Type}, {"Valor", Currency.Type}, {"Data/Hora Liberação", type datetime}}, "pt-BR"),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Nome da Origem"}),
+				    #"Data Atendimento" = Table.AddColumn(#"Colunas Removidas", "Data Atendimento", each DateTime.Date([#"Data/Hora Atendimento"]), type date),
+				    #"Data Liberação" = Table.AddColumn(#"Data Atendimento", "Data Liberação", each if [#"Data/Hora Liberação"] = null then null else DateTime.Date([#"Data/Hora Liberação"]), type nullable date)
 				in
-				    #"Colunas Removidas"
+				    #"Data Liberação"
 
 	annotation PBI_NavigationStepName = Navegação
 

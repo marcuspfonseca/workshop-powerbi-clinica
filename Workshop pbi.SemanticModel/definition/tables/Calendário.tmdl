@@ -1,0 +1,204 @@
+table Calendário
+	lineageTag: c6fbe1f5-c8b7-428e-bdf6-d39b1c337f2b
+	dataCategory: Time
+
+	column Data
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: 7906fa55-b9d2-4563-813c-5ff08e7f0303
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: d02c1dd4-6bc0-4207-a8a4-9d1abbf579ab
+		summarizeBy: none
+		sourceColumn: Ano
+
+	column 'Mês Número'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 857b8bb6-be0e-4fb1-a9ab-44ece4bca62b
+		summarizeBy: none
+		sourceColumn: Mês Número
+
+	column Mês
+		dataType: string
+		lineageTag: 5a2de058-fa40-4791-816f-32b80c1451cd
+		summarizeBy: none
+		sourceColumn: Mês
+		sortByColumn: 'Mês Número'
+
+	column 'Mês Abrev'
+		dataType: string
+		lineageTag: 6155caea-a50c-471e-8c86-3ba541136163
+		summarizeBy: none
+		sourceColumn: Mês Abrev
+		sortByColumn: 'Mês Número'
+
+	column 'Ano Mês Número'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6541aa67-d115-41f4-9151-6366eab7521f
+		summarizeBy: none
+		sourceColumn: Ano Mês Número
+
+	column 'Ano Mês'
+		dataType: string
+		lineageTag: 60cec33e-494d-42d4-a100-e86398b109ea
+		summarizeBy: none
+		sourceColumn: Ano Mês
+		sortByColumn: 'Ano Mês Número'
+
+	column 'Início do Mês'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 9bdea9f2-2315-47a5-8899-11024b88c371
+		summarizeBy: none
+		sourceColumn: Início do Mês
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Trimestre Número'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0af58f60-8be8-49f6-89d7-b66698b01a57
+		summarizeBy: none
+		sourceColumn: Trimestre Número
+
+	column Trimestre
+		dataType: string
+		lineageTag: 1060f37e-7f61-4aea-8a2a-0b3aa35a6819
+		summarizeBy: none
+		sourceColumn: Trimestre
+		sortByColumn: 'Trimestre Número'
+
+	column Dia
+		dataType: int64
+		formatString: 0
+		lineageTag: 63516ca7-cfad-4aa3-8960-751e28504377
+		summarizeBy: none
+		sourceColumn: Dia
+
+	column 'Dia da Semana Número'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2dd1f03c-d69a-483a-9599-f35f6da76814
+		summarizeBy: none
+		sourceColumn: Dia da Semana Número
+
+	column 'Dia da Semana'
+		dataType: string
+		lineageTag: 65b790c0-afc4-49d6-a547-0c4794b05672
+		summarizeBy: none
+		sourceColumn: Dia da Semana
+		sortByColumn: 'Dia da Semana Número'
+
+	column 'Fim de Semana'
+		dataType: boolean
+		formatString: """Sim"";""Sim"";""Não"""
+		lineageTag: 89bb5280-045a-43bd-9dcf-6e028a013c1d
+		summarizeBy: none
+		sourceColumn: Fim de Semana
+
+	column Feriado
+		dataType: string
+		lineageTag: 0477db5a-7d84-4629-83b6-e12d17bc7839
+		summarizeBy: none
+		sourceColumn: Feriado
+
+	column 'É Feriado'
+		dataType: boolean
+		formatString: """Sim"";""Sim"";""Não"""
+		lineageTag: 8a270b4b-abcd-4999-8363-5bff3d187b8f
+		summarizeBy: none
+		sourceColumn: É Feriado
+
+	column 'Dia Útil'
+		dataType: boolean
+		formatString: """Sim"";""Sim"";""Não"""
+		lineageTag: 1b120434-69e7-4d50-8fe4-c7a098477754
+		summarizeBy: none
+		sourceColumn: Dia Útil
+
+	column 'Índice Dia Útil'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a081bae4-3867-46bc-9bdb-1fa05c9c95ef
+		summarizeBy: none
+		sourceColumn: Índice Dia Útil
+
+	/// Indica datas de janeiro a abril de 2025 cujo Faturamento Recebido pode estar incompleto por falta de atendimentos de 2024, considerando o prazo contratual máximo de 120 dias. Não garante a integridade de outros períodos nem gera alerta automático nos visuais.
+	column 'Recebimento Potencialmente Incompleto'
+		dataType: boolean
+		formatString: """Sim"";""Sim"";""Não"""
+		lineageTag: 302f1077-61cb-457f-b846-4e9509f7035b
+		summarizeBy: none
+		sourceColumn: Recebimento Potencialmente Incompleto
+
+	hierarchy 'Ano > Trimestre > Mês > Dia'
+		lineageTag: e2385cab-444d-40e4-9832-d830b1607b5e
+
+		level Ano
+			lineageTag: 7d758e6b-3bdc-44bf-849f-06418f2e568b
+			column: Ano
+
+		level Trimestre
+			lineageTag: 5f2daffa-3501-429e-84c0-edc1bf79895e
+			column: Trimestre
+
+		level Mês
+			lineageTag: 5ec193e3-314e-4b82-bd09-5c754f0d7292
+			column: Mês
+
+		level Dia
+			lineageTag: 2e7f0d39-4406-4321-b2b3-6199d10abdab
+			column: Dia
+
+	partition Calendário = m
+		mode: import
+		source =
+				let
+				    // Período: anos completos, incluindo recebimentos previstos.
+				    DataInicio = #date(2025, 1, 1),
+				    DataFim = #date(2027, 12, 31),
+				    Capitalizar = (t as text) as text => Text.Upper(Text.Start(t, 1)) & Text.Middle(t, 1),
+				    Feriados = Table.Buffer(Table.Distinct(feriados_rj, {"Data"})),
+				    Datas = List.Dates(DataInicio, Duration.Days(DataFim - DataInicio) + 1, #duration(1, 0, 0, 0)),
+				    Base = Table.FromList(Datas, Splitter.SplitByNothing(), type table [Data = date]),
+				    Ano = Table.AddColumn(Base, "Ano", each Date.Year([Data]), Int64.Type),
+				    MesNumero = Table.AddColumn(Ano, "Mês Número", each Date.Month([Data]), Int64.Type),
+				    Mes = Table.AddColumn(MesNumero, "Mês", each Capitalizar(Date.MonthName([Data], "pt-BR")), type text),
+				    MesAbrev = Table.AddColumn(Mes, "Mês Abrev", each Text.Start([Mês], 3), type text),
+				    AnoMesNumero = Table.AddColumn(MesAbrev, "Ano Mês Número", each [Ano] * 100 + [Mês Número], Int64.Type),
+				    AnoMes = Table.AddColumn(AnoMesNumero, "Ano Mês", each [Mês Abrev] & "/" & Text.From([Ano]), type text),
+				    InicioMes = Table.AddColumn(AnoMes, "Início do Mês", each Date.StartOfMonth([Data]), type date),
+				    TrimestreNumero = Table.AddColumn(InicioMes, "Trimestre Número", each Date.QuarterOfYear([Data]), Int64.Type),
+				    Trimestre = Table.AddColumn(TrimestreNumero, "Trimestre", each "T" & Text.From([Trimestre Número]), type text),
+				    Dia = Table.AddColumn(Trimestre, "Dia", each Date.Day([Data]), Int64.Type),
+				    DiaSemanaNumero = Table.AddColumn(Dia, "Dia da Semana Número", each Date.DayOfWeek([Data], Day.Monday) + 1, Int64.Type),
+				    DiaSemana = Table.AddColumn(DiaSemanaNumero, "Dia da Semana", each Capitalizar(Date.DayOfWeekName([Data], "pt-BR")), type text),
+				    FimSemana = Table.AddColumn(DiaSemana, "Fim de Semana", each [Dia da Semana Número] >= 6, type logical),
+				    JuntaFeriados = Table.NestedJoin(FimSemana, {"Data"}, Feriados, {"Data"}, "F", JoinKind.LeftOuter),
+				    Feriado = Table.AddColumn(JuntaFeriados, "Feriado", each if Table.IsEmpty([F]) then null else [F]{0}[Feriado], type nullable text),
+				    SemJuncao = Table.RemoveColumns(Feriado, {"F"}),
+				    EFeriado = Table.AddColumn(SemJuncao, "É Feriado", each [Feriado] <> null, type logical),
+				    DiaUtil = Table.AddColumn(EFeriado, "Dia Útil", each not [Fim de Semana] and not [É Feriado], type logical),
+				    DiasUteis = List.Buffer(Table.SelectRows(DiaUtil, each [Dia Útil])[Data]),
+				    IndiceDiaUtil = Table.AddColumn(DiaUtil, "Índice Dia Útil", each List.Count(List.Select(DiasUteis, (d) => d <= [Data])), Int64.Type),
+				    RecebimentoIncompleto = Table.AddColumn(IndiceDiaUtil, "Recebimento Potencialmente Incompleto", each [Data] >= #date(2025, 1, 1) and [Data] <= #date(2025, 4, 30), type logical),
+				    Ordenada = Table.Sort(RecebimentoIncompleto, {{"Data", Order.Ascending}})
+				in
+				    Ordenada
+
+	annotation PBI_ResultType = Table
+

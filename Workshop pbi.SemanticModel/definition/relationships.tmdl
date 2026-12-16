@@ -1,0 +1,24 @@
+relationship f_atendimento_d_paciente
+	fromColumn: f_atendimento.'ID Paciente'
+	toColumn: d_paciente.'ID Paciente'
+
+relationship f_atendimento_d_unidade
+	fromColumn: f_atendimento.'ID Unidade'
+	toColumn: d_unidade.'ID Unidade'
+
+relationship f_atendimento_d_recepcionista
+	fromColumn: f_atendimento.'ID Recepcionista'
+	toColumn: d_recepcionista.'ID Recepcionista'
+
+relationship f_atendimento_d_convenio
+	fromColumn: f_atendimento.'ID Convênio'
+	toColumn: d_convenio.'ID Convênio'
+
+relationship f_atendimento_d_procedimento
+	fromColumn: f_atendimento.'ID Procedimento'
+	toColumn: d_procedimento.'ID Procedimento'
+
+relationship f_meta_d_unidade
+	fromColumn: f_meta.'ID Unidade'
+	toColumn: d_unidade.'ID Unidade'
+

@@ -72,10 +72,10 @@ expression 'Transformar o Arquivo de Exemplo' =
 expression 'Transformar Arquivo' =
 		let
 		    Fonte = (Parâmetro1 as binary) => let
-		        Fonte = Csv.Document(Parâmetro1,[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
-		        #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
-		    in
-		        #"Cabeçalhos Promovidos"
+		    Fonte = Csv.Document(Parâmetro1,[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
+		in
+		    #"Cabeçalhos Promovidos"
 		in
 		    Fonte
 	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transformar o Arquivo de Exemplo""}" ]
@@ -110,17 +110,17 @@ expression 'Transformar o Arquivo de Exemplo (2)' =
 expression 'Transformar Arquivo (2)' =
 		let
 		    Fonte = (Parâmetro2 as binary) => let
-		        Fonte = Csv.Document(Parâmetro2,[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
-		        #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
-		    in
-		        #"Cabeçalhos Promovidos"
+		    Fonte = Csv.Document(Parâmetro2,[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
+		in
+		    #"Cabeçalhos Promovidos"
 		in
 		    Fonte
 	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transformar o Arquivo de Exemplo (2)""}" ]
 	lineageTag: 295e1d66-c04d-4995-95ed-1e48d64394ec
 	queryGroup: 'Transformar Arquivo de Workshop pbi (3)\Consultas Auxiliares'
 
-	annotation PBI_ResultType = Function
+	annotation PBI_ResultType = Exception
 
 expression 'Arquivo de Amostra (3)' =
 		let
@@ -148,10 +148,10 @@ expression 'Transformar o Arquivo de Exemplo (3)' =
 expression 'Transformar Arquivo (3)' =
 		let
 		    Fonte = (Parâmetro3 as binary) => let
-		        Fonte = Csv.Document(Parâmetro3,[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
-		        #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
-		    in
-		        #"Cabeçalhos Promovidos"
+		    Fonte = Csv.Document(Parâmetro3,[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
+		in
+		    #"Cabeçalhos Promovidos"
 		in
 		    Fonte
 	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transformar o Arquivo de Exemplo (3)""}" ]
@@ -186,17 +186,17 @@ expression 'Transformar o Arquivo de Exemplo (4)' =
 expression 'Transformar Arquivo (4)' =
 		let
 		    Fonte = (Parâmetro4 as binary) => let
-		        Fonte = Csv.Document(Parâmetro4,[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.None]),
-		        #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
-		    in
-		        #"Cabeçalhos Promovidos"
+		    Fonte = Csv.Document(Parâmetro4,[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
+		in
+		    #"Cabeçalhos Promovidos"
 		in
 		    Fonte
 	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transformar o Arquivo de Exemplo (4)""}" ]
 	lineageTag: 18857763-d01f-40d2-875d-1c597152199a
 	queryGroup: 'Transformar Arquivo de Workshop pbi (4)\Consultas Auxiliares'
 
-	annotation PBI_ResultType = Function
+	annotation PBI_ResultType = Exception
 
 expression 'Arquivo de Amostra (5)' =
 		let
@@ -223,18 +223,18 @@ expression 'Transformar o Arquivo de Exemplo (5)' =
 
 expression 'Transformar Arquivo (5)' =
 		let
-		    Fonte = (Parâmetro5) => let
-		        Fonte = Csv.Document(Parâmetro5,[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
-		        #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
-		    in
-		        #"Cabeçalhos Promovidos"
+		    Fonte = (Parâmetro5 as binary) => let
+		    Fonte = Csv.Document(Parâmetro5,[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
+		in
+		    #"Cabeçalhos Promovidos"
 		in
 		    Fonte
 	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transformar o Arquivo de Exemplo (5)""}" ]
 	lineageTag: 72c6d840-41c4-4c98-81f6-5843c834410f
 	queryGroup: 'Transformar Arquivo de Workshop pbi (5)\Consultas Auxiliares'
 
-	annotation PBI_ResultType = Function
+	annotation PBI_ResultType = Exception
 
 expression 'Arquivo de Amostra (6)' =
 		let
@@ -261,18 +261,18 @@ expression 'Transformar o Arquivo de Exemplo (6)' =
 
 expression 'Transformar Arquivo (6)' =
 		let
-		    Fonte = (Parâmetro6) => let
-		        Fonte = Csv.Document(Parâmetro6,[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
-		        #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
-		    in
-		        #"Cabeçalhos Promovidos"
+		    Fonte = (Parâmetro6 as binary) => let
+		    Fonte = Csv.Document(Parâmetro6,[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
+		in
+		    #"Cabeçalhos Promovidos"
 		in
 		    Fonte
 	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transformar o Arquivo de Exemplo (6)""}" ]
 	lineageTag: bc9d321e-8653-42b3-8e4f-68811c09af0d
 	queryGroup: 'Transformar Arquivo de Workshop pbi (6)\Consultas Auxiliares'
 
-	annotation PBI_ResultType = Function
+	annotation PBI_ResultType = Exception
 
 expression 'Arquivo de Amostra (7)' =
 		let
@@ -299,18 +299,18 @@ expression 'Transformar o Arquivo de Exemplo (7)' =
 
 expression 'Transformar Arquivo (7)' =
 		let
-		    Fonte = (Parâmetro7) => let
-		        Fonte = Csv.Document(Parâmetro7,[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.None]),
-		        #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
-		    in
-		        #"Cabeçalhos Promovidos"
+		    Fonte = (Parâmetro7 as binary) => let
+		    Fonte = Csv.Document(Parâmetro7,[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
+		in
+		    #"Cabeçalhos Promovidos"
 		in
 		    Fonte
 	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transformar o Arquivo de Exemplo (7)""}" ]
 	lineageTag: bb83ae08-983f-4520-9dab-ed6395ccb793
 	queryGroup: 'Transformar Arquivo de Workshop pbi (7)\Consultas Auxiliares'
 
-	annotation PBI_ResultType = Function
+	annotation PBI_ResultType = Exception
 
 expression 'Arquivo de Amostra (8)' =
 		let
@@ -337,11 +337,11 @@ expression 'Transformar o Arquivo de Exemplo (8)' =
 
 expression 'Transformar Arquivo (8)' =
 		let
-		    Fonte = (Parâmetro8) => let
-		        Fonte = Csv.Document(Parâmetro8,[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
-		        #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
-		    in
-		        #"Cabeçalhos Promovidos"
+		    Fonte = (Parâmetro8 as binary) => let
+		    Fonte = Csv.Document(Parâmetro8,[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
+		in
+		    #"Cabeçalhos Promovidos"
 		in
 		    Fonte
 	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transformar o Arquivo de Exemplo (8)""}" ]
